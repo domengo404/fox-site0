@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOX APP</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body{
+  background: radial-gradient(circle at top, #081425, #02060d);
+  color:#fff;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.page{
+  display:none;
+  width:100%;
+  max-width:360px;
+  padding:20px;
+  text-align:center;
+}
+
+.page.active{
+  display:block;
+}
+
+/* LOGO */
+.logo{
+  width:160px;
+  margin:30px auto 40px;
+  display:block;
+}
+
+/* INPUTS */
+input{
+  width:100%;
+  padding:14px;
+  margin-bottom:14px;
+  border-radius:14px;
+  border:none;
+  background:rgba(255,255,255,0.08);
+  color:#fff;
+  font-size:16px;
+  outline:none;
+}
+
+input::placeholder{
+  color:#aaa;
+}
+
+/* BUTTON */
+.main-btn{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(180deg,#3db2ff,#0066ff);
+  color:white;
+  font-size:18px;
+  font-weight:600;
+  box-shadow:0 0 25px rgba(0,120,255,0.6);
+}
+
+/* CIRCLE */
+.circle{
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  margin:30px auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:40px;
+  font-weight:bold;
+  background:#02060d;
+  box-shadow:
+    0 0 25px #00bfff,
+    0 0 60px #00bfff,
+    inset 0 0 25px rgba(0,191,255,0.6);
+}
+
+.circle.spin{
+  animation:spin 1.5s linear infinite;
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+/* BUTTONS ROW */
+.row{
+  display:flex;
+  gap:14px;
+}
+
+.row button{
+  flex:1;
+  padding:14px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(180deg,#2fa4ff,#005bff);
+  color:#fff;
+  font-size:16px;
+  box-shadow:0 0 15px rgba(0,120,255,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="page active" id="login">
+  <img src="https://i.ibb.co/C3rbGjVr/file-00000000edec71f8a2ae5693f8a9359a.png" class="logo">
+  <input type="text" placeholder="Username">
+  <input type="password" placeholder="Password">
+  <button class="main-btn" onclick="goMain()">Login</button>
+</div>
+
+<!-- MAIN -->
+<div class="page" id="main">
+  <img src="https://i.ibb.co/C3rbGjVr/file-00000000edec71f8a2ae5693f8a9359a.png" class="logo">
+
+  <div class="circle" id="circle">
+    <span id="value">0.00x</span>
+  </div>
+
+  <div class="row">
+    <button onclick="start()">▲ Start</button>
+    <button onclick="resetApp()">▲ Exit</button>
+  </div>
+</div>
+
+<script>
+let locked = false;
+
+function goMain(){
+  document.getElementById("login").classList.remove("active");
+  document.getElementById("main").classList.add("active");
+}
+
+function start(){
+  if(locked) return;
+  locked = true;
+
+  const circle = document.getElementById("circle");
+  const value = document.getElementById("value");
+
+  circle.classList.add("spin");
+  value.innerText = "...";
+
+  setTimeout(()=>{
+    const result = (Math.random() * 7 + 1).toFixed(2);
+    value.innerText = result + "x";
+    circle.classList.remove("spin");
+  }, 1800);
+}
+
+function resetApp(){
+  locked = false;
+  document.getElementById("value").innerText = "0.00x";
+}
+</script>
+
+</body>
+</html>
